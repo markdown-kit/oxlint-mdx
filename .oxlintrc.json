@@ -214,7 +214,7 @@
         "*.config.{js,ts,mjs,cjs}",
         "tsup.config.{js,ts}",
         "tsconfig*.json",
-            "rollup.config.{js,ts}"
+        "rollup.config.{js,ts}"
       ],
       "rules": {
         "unicorn/no-anonymous-default-export": "off"
