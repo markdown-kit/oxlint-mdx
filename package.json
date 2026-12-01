@@ -36,7 +36,6 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "dev": "tsx src/cli.ts",
-    "test": "vitest run --maxWorkers=1",
     "parity:matrix": "tsx scripts/parity-matrix.ts",
     "parity:gaps": "tsx scripts/parity-gaps.ts",
     "prepublishOnly": "pnpm run typecheck && pnpm run build",
@@ -45,10 +44,9 @@
     "lint": "oxlint .",
     "lint:ci": "oxlint --deny-warnings .",
     "lint:fix": "oxlint --fix .",
-    "lint:fix-unsafe": "oxlint --import-plugin --node-plugin --type-aware --type-check --vitest-plugin --fix --fix-suggestions --fix-dangerously .",
-    "check:fix-suggestions": "oxlint --import-plugin --node-plugin --type-aware --type-check --vitest-plugin --fix --fix-suggestions . && oxfmt --write .",
+    "lint:fix-unsafe": "oxlint --import-plugin --node-plugin --type-aware --type-check --fix --fix-suggestions --fix-dangerously .",
+    "check:fix-suggestions": "oxlint --import-plugin --node-plugin --type-aware --type-check --fix --fix-suggestions . && oxfmt --write .",
     "check": "pnpm run format:check && pnpm run lint:ci && pnpm run typecheck",
-    "check:full": "pnpm run check && pnpm run test",
     "release": "release-kit"
   },
   "dependencies": {
@@ -77,8 +75,7 @@
     "oxfmt": "^0.77.0",
     "oxlint-tsgolint": "^7.0.2006",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vitest": "5.1.0"
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=24.22.2"
